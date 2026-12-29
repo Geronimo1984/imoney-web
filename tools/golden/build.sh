@@ -1,0 +1,3 @@
+# Эталон для тестов: расчёты настоящей iOS-версии (папка kaplya рядом с imoney-web). Запускать из tools/golden
+swiftc -Onone -o golden main.swift ../../../kaplya/Kaplya/Model/{Transaction,Category,Store,Plan,Goals,PlannedExpense,Payoff,CardAdvisor,Cashback,Recap,Debt,TaxDeduction,DemoData}.swift ../../../kaplya/Kaplya/Import/{StatementParser,Categorizer}.swift ../../../kaplya/Kaplya/Analytics/Analytics.swift ../../../kaplya/Kaplya/AI/*.swift 2>&1 | grep -E "error" | head -20
+TZ=Europe/Moscow ./golden ../../../kaplya/examples strings.json -AppleLocale ru_RU -AppleLanguages '(ru)' > golden.json; ls -la golden.json

@@ -1,0 +1,25 @@
+{
+  "name": "imoney-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5314",
+    "check": "tsc --noEmit",
+    "test": "TZ=Europe/Moscow node --test \"test/*.test.mjs\"",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5313",
+    "deploy": "tools/deploy.sh"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "esbuild": "^0.28.2",
+    "framework7-icons": "^5.0.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
